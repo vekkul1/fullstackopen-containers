@@ -1,0 +1,105 @@
+part12/todo-app/todo-backend on  main [!?] via  v22.22.2 via 🐍 v3.12.16 (.venv)
+❯ sudo docker container ls
+CONTAINER ID   IMAGE     COMMAND                  CREATED             STATUS             PORTS                                           NAMES
+6fd42e08fbb4   nginx     "/docker-entrypoint.…"   59 minutes ago      Up 59 minutes      0.0.0.0:8080->80/tcp, [::]:8080->80/tcp         optimistic_cori
+5f935825dc26   mongo     "docker-entrypoint.s…"   About an hour ago   Up About an hour   0.0.0.0:3456->27017/tcp, [::]:3456->27017/tcp   todo-backend-mongo-1
+
+part12/todo-app/todo-backend on  main [!?] via  v22.22.2 via 🐍 v3.12.16 (.venv)
+❯ sudo docker exec -it 5f9 bash
+root@5f935825dc26:/# mongosh
+Current Mongosh Log ID: 6b0c9166c90bd6626e80f028
+Connecting to:          mongodb://127.0.0.1:27017/?directConnection=true&serverSelectionTimeoutMS=2000&appName=mongosh+2.14.2
+Using MongoDB:          undefined
+Using Mongosh:          2.14.2
+
+For mongosh info see: https://www.mongodb.com/docs/mongodb-shell/
+
+
+To help improve our products, pseudo-anonymous usage data is collected from interactive and agentic sessions only, and sent to MongoDB periodically (https://www.mongodb.com/legal/privacy-policy).
+You can opt-out by running the disableTelemetry() command.
+
+test> show dbs
+MongoServerError[Unauthorized]: Command listDatabases requires authentication
+test> use
+test>
+(To exit, press Ctrl+C again or Ctrl+D or type .exit)
+test>
+root@5f935825dc26:/# mongosh -u root -p example
+Current Mongosh Log ID: 6b0c9198682e5bf6e9e233cf
+Connecting to:          mongodb://<credentials>@127.0.0.1:27017/?directConnection=true&serverSelectionTimeoutMS=2000&appName=mongosh+2.14.2
+Using MongoDB:          9.0.8
+Using Mongosh:          2.14.2
+
+For mongosh info see: https://www.mongodb.com/docs/mongodb-shell/
+
+------
+   The server generated these startup warnings when booting
+   2026-11-29T19:44:49.585+00:00: Using the XFS filesystem is strongly recommended with the WiredTiger storage engine. See http://dochub.mongodb.org/core/prodnotes-filesystem
+   2026-11-29T19:44:50.524+00:00: Soft rlimits for open file descriptors too low
+   2026-11-29T19:44:50.525+00:00: For customers running the current memory allocator, we suggest changing the contents of the following sysfsFile
+   2026-11-29T19:44:50.525+00:00: For customers running the current memory allocator, we suggest changing the contents of the following sysfsFile
+   2026-11-29T19:44:50.525+00:00: We suggest setting the contents of sysfsFile to 0.
+   2026-11-29T19:44:50.525+00:00: We suggest setting swappiness to 0 or 1, as swapping can cause performance problems.
+------
+
+test> show dbs
+admin         100.00 KiB
+config         48.00 KiB
+local          72.00 KiB
+the_database   68.00 KiB
+test> use the_database
+switched to db the_database
+the_database> show collections
+todos
+the_database> db.todos.find({})
+[
+  {
+    _id: ObjectId('6b0c80b037c85f02424a6a35'),
+    text: 'Write code',
+    done: true
+  },
+  {
+    _id: ObjectId('6b0c80b037c85f02424a6a36'),
+    text: 'Learn about containers',
+    done: true
+  },
+  {
+    _id: ObjectId('6b0c811c28dd195e5c06178c'),
+    text: 'Do lapio',
+    done: false,
+    __v: 0
+  }
+]
+the_database> db.todos.create({text: 'Hello From MongoCli', done: false})
+TypeError: db.todos.create is not a function
+the_database> db.todos.create({text: "Increase the number of tools in my the_database> db.todos.create({text: "Increase the number of tools in my tool belt"
+the_database> db.todos.insertOne({text: "Increase the number of tools in the_database> db.todos.insertOne({text: "Increase the number of tools in my tool belt", done: false})
+{
+  acknowledged: true,
+  insertedId: ObjectId('6b0c9231682e5bf6e9e233d0')
+}
+the_database> db.todos.find({})
+[
+  {
+    _id: ObjectId('6b0c80b037c85f02424a6a35'),
+    text: 'Write code',
+    done: true
+  },
+  {
+    _id: ObjectId('6b0c80b037c85f02424a6a36'),
+    text: 'Learn about containers',
+    done: true
+  },
+  {
+    _id: ObjectId('6b0c811c28dd195e5c06178c'),
+    text: 'Do lapio',
+    done: false,
+    __v: 0
+  },
+  {
+    _id: ObjectId('6b0c9231682e5bf6e9e233d0'),
+    text: 'Increase the number of tools in my tool belt',
+    done: false
+  }
+]
+the_database>
